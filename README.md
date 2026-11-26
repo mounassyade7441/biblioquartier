@@ -183,7 +183,9 @@ Mot de passe pour tous : **`password`**. En développement, la page de connexion
 | `emma@exemple.fr` | Adhérente | 1re dans la file d'attente de *Dune* (règle 5) |
 | `hugo@exemple.fr` | Adhérent | 2e dans la file d'attente de *Dune* (règle 5) |
 
-Le seeder crée aussi 8 catégories, 30 livres réels et 20 adhérents avec un historique d'emprunts (pour les statistiques).
+Le seeder crée aussi 8 catégories, 51 livres réels (avec leur couverture, prise sur Google Books ou Open Library) et 20 adhérents avec un historique d'emprunts (pour les statistiques).
+
+**Ajouter les livres et couvertures à une base existante** sans toucher aux prêts ni aux comptes : `php artisan db:seed --class=CatalogueSeeder` (les livres déjà présents sont mis à jour, pas dupliqués).
 
 **Scénario de démonstration conseillé :** en bibliothécaire, *Prêts & retours* → enregistrer le retour de *Dune* (Alice)
 → le message indique de le mettre de côté pour Emma → se connecter en Emma : le livre l'attend.
