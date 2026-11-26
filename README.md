@@ -132,7 +132,7 @@ npm install
 cp .env.example .env            # Windows (cmd) : copy .env.example .env
 ```
 
-`frontend/.env` contient l'adresse de l'API : `VITE_API_URL=http://127.0.0.1:8000/api`.
+`frontend/.env` contient l'adresse de l'API : `VITE_API_URL=http://127.0.0.1:8001/api`.
 
 ---
 
@@ -144,7 +144,7 @@ Deux terminaux, à laisser ouverts :
 # Terminal 1 — l'API
 cd backend
 php artisan serve
-# → http://127.0.0.1:8000
+# → http://127.0.0.1:8001  (port fixé par SERVER_PORT dans backend/.env)
 ```
 
 ```bash
