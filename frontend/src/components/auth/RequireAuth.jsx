@@ -13,7 +13,7 @@ import Spinner from '../ui/Spinner'
  * - pas connecté          → redirection vers /connexion (puis retour à la page demandée)
  * - connecté, mauvais rôle → message "accès réservé"
  *
- * ⚠️ C'est un confort d'interface : la VRAIE sécurité est dans l'API Laravel
+ * C'est un confort d'interface : la vraie sécurité est dans l'API Laravel
  * (auth:sanctum + role:…), qui refuse de toute façon les requêtes non autorisées.
  */
 export default function RequireAuth({ role }) {

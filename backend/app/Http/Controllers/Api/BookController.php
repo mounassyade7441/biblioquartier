@@ -76,7 +76,7 @@ class BookController extends Controller
     }
 
     /**
-     * Si un ADHÉRENT connecté consulte la fiche (jeton envoyé, même sur cette route publique),
+     * Si un adhérent connecté consulte la fiche (jeton envoyé, même sur cette route publique),
      * on lui dit où il en est avec ce livre → React affiche le bon bouton :
      * "Réserver", "Annuler ma réservation", ou un message expliquant pourquoi il ne peut pas.
      * Pour un visiteur : null.

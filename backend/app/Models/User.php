@@ -11,7 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-// "role" n'est volontairement PAS dans Fillable : un visiteur ne doit jamais
+// "role" n'est volontairement pas dans Fillable : un visiteur ne doit jamais
 // pouvoir se déclarer bibliothécaire en envoyant role=bibliothecaire à l'inscription.
 #[Fillable(['name', 'email', 'password', 'phone'])]
 #[Hidden(['password', 'remember_token'])]

@@ -11,7 +11,7 @@ import { AuthContext, ROLES } from './AuthContext'
  */
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
-  // true juste après une déconnexion VOLONTAIRE (bouton) — voir RequireAuth
+  // true juste après une déconnexion volontaire (bouton) — voir RequireAuth
   const [loggedOut, setLoggedOut] = useState(false)
   // On ne "charge" que s'il y a un jeton à vérifier
   const [loading, setLoading] = useState(() => Boolean(getStoredToken()))

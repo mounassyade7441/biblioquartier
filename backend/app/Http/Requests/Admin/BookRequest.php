@@ -32,7 +32,7 @@ class BookRequest extends FormRequest
     }
 
     /**
-     * Vérification supplémentaire lors d'une MODIFICATION :
+     * Vérification supplémentaire lors d'une modification :
      * on ne peut pas descendre sous le nombre d'exemplaires actuellement
      * empruntés ou mis de côté (sinon la disponibilité deviendrait négative).
      */

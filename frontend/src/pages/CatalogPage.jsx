@@ -14,7 +14,7 @@ import { pluralize } from '../utils/format'
 /**
  * Catalogue : recherche, filtre par catégorie, disponibles seulement, tri, pagination.
  *
- * Les filtres sont stockés DANS L'URL (?q=dune&categorie=bd&page=2) :
+ * Les filtres sont stockés dans l'URL (?q=dune&categorie=bd&page=2) :
  * - le bouton "Précédent" du navigateur fonctionne
  * - on peut partager ou mettre en favori une recherche
  * - un rechargement de page conserve les filtres

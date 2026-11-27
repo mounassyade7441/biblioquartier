@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Route;
 |   3. role:xxx          → il faut en plus avoir le bon rôle
 */
 
-// ---------- 1. PUBLIC (visiteur) ----------
+// 1. Public (visiteur)
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     // throttle:5,1 → 5 tentatives par minute maximum (protection contre les attaques par force brute)
@@ -37,12 +37,12 @@ Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/books', [BookController::class, 'index']);
 Route::get('/books/{book}', [BookController::class, 'show'])->whereNumber('book');
 
-// ---------- 2. CONNECTÉ (adhérent ou bibliothécaire) ----------
+// 2. Connecté (adhérent ou bibliothécaire)
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/auth/me', [AuthController::class, 'me']);
     Route::post('/auth/logout', [AuthController::class, 'logout']);
 
-    // ---------- 3a. ADHÉRENT uniquement ----------
+    // 3a. Adhérent uniquement
     // Préfixe /api/my/... = "mes" données : toujours filtrées sur l'utilisateur connecté
     Route::middleware('role:adherent')->prefix('my')->name('my.')->group(function () {
         Route::get('/summary', MemberSummaryController::class)->name('summary');
@@ -56,7 +56,7 @@ Route::middleware('auth:sanctum')->group(function () {
             ->whereNumber('reservation')->name('reservations.destroy');
     });
 
-    // ---------- 3b. BIBLIOTHÉCAIRE uniquement ----------
+    // 3b. Bibliothécaire uniquement
     Route::middleware('role:bibliothecaire')->prefix('admin')->group(function () {
         // Catalogue (étape 6) — la consultation passe par les routes publiques /api/books
         Route::post('/books', [AdminBookController::class, 'store']);

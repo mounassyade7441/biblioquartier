@@ -39,8 +39,7 @@ class Loan extends Model
         return $this->belongsTo(Book::class)->withTrashed();
     }
 
-    // ----- Scopes : des filtres réutilisables, ex. Loan::active()->get() -----
-
+    // Scopes : des filtres réutilisables, ex. Loan::active()->get()
     public function scopeActive(Builder $query): void
     {
         $query->whereNull('returned_at');
@@ -56,8 +55,7 @@ class Loan extends Model
         $query->whereNotNull('returned_at');
     }
 
-    // ----- Helpers sur un emprunt précis -----
-
+    // Helpers sur un emprunt précis
     public function isActive(): bool
     {
         return $this->returned_at === null;

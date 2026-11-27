@@ -73,7 +73,7 @@ export default function CategoriesPage() {
       )}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-        {/* ---------- Liste ---------- */}
+        {/* Liste */}
         <section>
           {categories.loading && !categories.data && <Spinner />}
           {categories.error && <Alert type="error">{categories.error}</Alert>}
@@ -120,7 +120,7 @@ export default function CategoriesPage() {
           )}
         </section>
 
-        {/* ---------- Ajout ---------- */}
+        {/* Ajout */}
         <aside>
           <form onSubmit={handleCreate} className="rounded-2xl border border-stone-200 bg-white p-5" noValidate>
             <h2 className="text-lg font-semibold">Nouvelle catégorie</h2>

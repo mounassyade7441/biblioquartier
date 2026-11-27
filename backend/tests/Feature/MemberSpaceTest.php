@@ -36,8 +36,7 @@ class MemberSpaceTest extends TestCase
         return $book;
     }
 
-    // ---------- Sécurité : chacun n'accède qu'à ce qui le concerne ----------
-
+    // Sécurité : chacun n'accède qu'à ce qui le concerne
     public function test_un_visiteur_n_a_pas_acces_a_l_espace_adherent(): void
     {
         $this->app['auth']->forgetGuards();
@@ -73,8 +72,7 @@ class MemberSpaceTest extends TestCase
         $this->assertSame(Reservation::STATUS_EN_ATTENTE, $other->fresh()->status);
     }
 
-    // ---------- Emprunts en cours, retard, historique ----------
-
+    // Emprunts en cours, retard, historique
     public function test_emprunts_en_cours_avec_date_de_retour_et_alerte_de_retard(): void
     {
         Loan::factory()->create(['user_id' => $this->me->id]);
@@ -114,8 +112,7 @@ class MemberSpaceTest extends TestCase
             ->assertJsonPath('data.ready_reservations_count', 1);
     }
 
-    // ---------- Règle 4 : prolongation ----------
-
+    // Règle 4 : prolongation
     public function test_regle_4_prolonger_un_emprunt_d_une_semaine(): void
     {
         $loan = Loan::factory()->create(['user_id' => $this->me->id]);
@@ -159,8 +156,7 @@ class MemberSpaceTest extends TestCase
         $this->postJson("/api/my/loans/{$loan->id}/extend")->assertStatus(422);
     }
 
-    // ---------- Règle 5 : réserver ----------
-
+    // Règle 5 : réserver
     public function test_regle_5_reserver_un_livre_entierement_emprunte(): void
     {
         $book = $this->borrowedBook();
@@ -211,8 +207,7 @@ class MemberSpaceTest extends TestCase
             ->assertJsonPath('message', "Vous avez un livre en retard : vous ne pouvez plus réserver tant que vous ne l'avez pas rendu.");
     }
 
-    // ---------- Annuler + règle 6 ----------
-
+    // Annuler + règle 6
     public function test_annuler_une_reservation(): void
     {
         $reservation = Reservation::factory()->create(['user_id' => $this->me->id]);
@@ -247,8 +242,7 @@ class MemberSpaceTest extends TestCase
             ->assertJsonPath('data.1.position', 2);
     }
 
-    // ---------- Fiche livre vue par un adhérent connecté ----------
-
+    // Fiche livre vue par un adhérent connecté
     public function test_la_fiche_livre_indique_a_l_adherent_s_il_peut_reserver(): void
     {
         $book = $this->borrowedBook();
@@ -259,8 +253,7 @@ class MemberSpaceTest extends TestCase
             ->assertJsonPath('viewer.reservation', null);
     }
 
-    // ---------- Tâche planifiée (règle 6) ----------
-
+    // Tâche planifiée (règle 6)
     public function test_la_commande_reservations_expire(): void
     {
         $book = Book::factory()->create(['total_copies' => 1]);

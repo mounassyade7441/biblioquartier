@@ -51,7 +51,7 @@ export default function AvailabilityPanel({ book, viewer, onChanged, refreshing 
         Disponibilité
       </h2>
 
-      {/* ---------- État du livre ---------- */}
+      {/* État du livre */}
       {book.is_available ? (
         <div className="flex gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700">
@@ -87,7 +87,7 @@ export default function AvailabilityPanel({ book, viewer, onChanged, refreshing 
         </div>
       )}
 
-      {/* ---------- Action selon la personne ---------- */}
+      {/* Action selon la personne */}
       <div className="mt-5 border-t border-stone-100 pt-5">
         {!user && !book.is_available && (
           <p className="text-sm text-stone-600">

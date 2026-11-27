@@ -7,7 +7,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Carbon;
 
 /**
- * Format JSON d'un livre. La disponibilité est CALCULÉE ici (jamais stockée),
+ * Format JSON d'un livre. La disponibilité est calculée ici (jamais stockée),
  * pour être toujours à jour.
  */
 class BookResource extends JsonResource

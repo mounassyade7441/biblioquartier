@@ -48,7 +48,7 @@ class BookController extends Controller
     /**
      * DELETE /api/admin/books/{book} — retirer un livre du catalogue.
      *
-     * RÈGLE 7 : on ne peut pas retirer un livre qui est en cours d'emprunt.
+     * Règle 7 : on ne peut pas retirer un livre qui est en cours d'emprunt.
      */
     public function destroy(Book $book): JsonResponse
     {

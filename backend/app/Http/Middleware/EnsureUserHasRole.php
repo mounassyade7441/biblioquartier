@@ -12,8 +12,8 @@ use Symfony\Component\HttpFoundation\Response;
  * Usage dans les routes :  ->middleware('role:bibliothecaire')
  *                          ->middleware('role:adherent,bibliothecaire')
  *
- * Ce middleware se place APRÈS 'auth:sanctum' : on sait déjà QUI est connecté,
- * on vérifie ici CE QU'IL A LE DROIT de faire.
+ * Ce middleware se place après 'auth:sanctum' : on sait déjà qui est connecté,
+ * on vérifie ici ce qu'il a le droit de faire.
  */
 class EnsureUserHasRole
 {

@@ -13,7 +13,7 @@ use Illuminate\Support\Carbon;
  */
 class LoanFactory extends Factory
 {
-    /** Par défaut : un emprunt EN COURS, pas encore en retard. */
+    /** Par défaut : un emprunt en cours, pas encore en retard. */
     public function definition(): array
     {
         return $this->datesFrom(fake()->numberBetween(0, Loan::DURATION_DAYS - 1)) + [

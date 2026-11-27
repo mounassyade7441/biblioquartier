@@ -93,7 +93,7 @@ export default function MemberHomePage() {
         </Alert>
       )}
 
-      {/* ---------- Avertissement visuel : retard (règle 3) ---------- */}
+      {/* Avertissement visuel : retard (règle 3) */}
       {overdueLoans.length > 0 && (
         <Alert type="error" className="mb-5" title={`Vous avez ${pluralize(overdueLoans.length, 'livre')} en retard`}>
           Merci de {overdueLoans.length > 1 ? 'les' : 'le'} rapporter au plus vite :{' '}
@@ -103,7 +103,7 @@ export default function MemberHomePage() {
         </Alert>
       )}
 
-      {/* ---------- Livre mis de côté (règle 6) ---------- */}
+      {/* Livre mis de côté (règle 6) */}
       {readyReservations.length > 0 && (
         <Alert type="success" className="mb-5" title={readyReservations.length > 1 ? 'Des livres vous attendent !' : 'Un livre vous attend !'}>
           {readyReservations.map((r) => (
@@ -120,7 +120,7 @@ export default function MemberHomePage() {
         </div>
       )}
 
-      {/* ---------- Onglets ---------- */}
+      {/* Onglets */}
       <div role="tablist" aria-label="Mon espace" className="mb-6 flex gap-1 overflow-x-auto border-b border-stone-200 [scrollbar-width:none]">
         {TABS.map((t) => (
           <button
@@ -188,7 +188,7 @@ export default function MemberHomePage() {
         )}
       </section>
 
-      {/* ---------- Confirmations ---------- */}
+      {/* Confirmations */}
       <ConfirmDialog
         open={pending?.type === 'extend'}
         title="Prolonger cet emprunt ?"

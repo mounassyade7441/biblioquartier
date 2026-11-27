@@ -74,8 +74,7 @@ class Book extends Model
         return max(0, $this->total_copies - $active - $held);
     }
 
-    // ----- Scopes du catalogue : Book::search('dune')->inCategory('bd')->get() -----
-
+    // Scopes du catalogue : Book::search('dune')->inCategory('bd')->get()
     /** Recherche par titre OU par auteur (insensible à la casse avec MySQL). */
     public function scopeSearch(Builder $query, ?string $term): void
     {
@@ -110,7 +109,7 @@ class Book extends Model
     }
 
     /**
-     * Précharge les compteurs nécessaires à availableCopies() en UNE seule requête,
+     * Précharge les compteurs nécessaires à availableCopies() en une seule requête,
      * au lieu de 2 requêtes par livre (problème dit "N+1").
      */
     public function scopeWithAvailability(Builder $query): void

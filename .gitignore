@@ -3,3 +3,6 @@ demarrer-dev.bat
 FICHE-ORAL.*
 .vscode/
 .idea/
+
+# Secrets locaux
+.env

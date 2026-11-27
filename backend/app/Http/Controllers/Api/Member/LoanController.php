@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 /**
- * Les emprunts de l'adhérent CONNECTÉ.
+ * Les emprunts de l'adhérent connecté.
  * Sécurité : on part toujours de $request->user()->loans() → impossible de voir
  * ou de modifier les emprunts de quelqu'un d'autre.
  */
@@ -41,7 +41,7 @@ class LoanController extends Controller
         return LoanResource::collection($query->active()->orderBy('due_at')->get());
     }
 
-    /** POST /api/my/loans/{loan}/extend — RÈGLE 4 */
+    /** POST /api/my/loans/{loan}/extend — Règle 4 */
     public function extend(Request $request, Loan $loan): JsonResponse
     {
         // 404 (et non 403) : on ne révèle même pas que cet emprunt existe

@@ -6,7 +6,7 @@ use Illuminate\Http\JsonResponse;
 use RuntimeException;
 
 /**
- * Exception levée quand une RÈGLE DE FONCTIONNEMENT de la bibliothèque est violée
+ * Exception levée quand une règle de fonctionnement de la bibliothèque est violée
  * (ex. : "On ne peut pas retirer un livre en cours d'emprunt").
  *
  * Laravel appelle automatiquement render() : l'API renvoie alors une réponse 422

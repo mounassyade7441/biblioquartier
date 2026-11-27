@@ -10,9 +10,9 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Règles de fonctionnement liées aux EMPRUNTS.
+ * Règles de fonctionnement liées aux emprunts.
  *
- * Toutes les règles sont vérifiées ICI, côté serveur : même si quelqu'un
+ * Toutes les règles sont vérifiées ici, côté serveur : même si quelqu'un
  * contourne l'interface React (Postman, curl…), elles s'appliquent.
  */
 class LoanService
@@ -41,14 +41,14 @@ class LoanService
                 throw new BusinessRuleException('Seuls les adhérents peuvent emprunter des livres.');
             }
 
-            // RÈGLE 3 : un adhérent en retard ne peut plus emprunter
+            // Règle 3 : un adhérent en retard ne peut plus emprunter
             if ($user->hasOverdueLoans()) {
                 throw new BusinessRuleException(
                     "{$user->name} a un livre en retard : aucun nouvel emprunt n'est possible tant qu'il n'a pas été rendu."
                 );
             }
 
-            // RÈGLE 2 : 3 livres maximum en même temps
+            // Règle 2 : 3 livres maximum en même temps
             if ($user->activeLoans()->count() >= Loan::MAX_ACTIVE) {
                 throw new BusinessRuleException(
                     "{$user->name} a déjà ".Loan::MAX_ACTIVE.' livres empruntés : c\'est le maximum autorisé.'
@@ -59,7 +59,7 @@ class LoanService
                 throw new BusinessRuleException("{$user->name} a déjà emprunté « {$book->title} ».");
             }
 
-            // Disponibilité : soit un exemplaire est libre, soit un exemplaire est mis de côté POUR LUI
+            // Disponibilité : soit un exemplaire est libre, soit un exemplaire est mis de côté pour lui
             $heldForUser = $book->heldReservations()->where('user_id', $user->id)->first();
 
             if (! $heldForUser && $book->availableCopies() === 0) {
@@ -70,7 +70,7 @@ class LoanService
                 throw new BusinessRuleException($message);
             }
 
-            // RÈGLE 1 : un emprunt dure 3 semaines (jusqu'à la fin de la journée)
+            // Règle 1 : un emprunt dure 3 semaines (jusqu'à la fin de la journée)
             $loan = Loan::create([
                 'user_id' => $user->id,
                 'book_id' => $book->id,
@@ -89,7 +89,7 @@ class LoanService
     }
 
     /**
-     * RÈGLE 4 — Pourquoi cet emprunt ne peut-il PAS être prolongé ?
+     * Règle 4 — Pourquoi cet emprunt ne peut-il pas être prolongé ?
      * Renvoie null s'il peut l'être. Utilisé par extend() ET par l'API pour griser
      * le bouton "Prolonger" dans React avec la bonne explication.
      */
@@ -111,7 +111,7 @@ class LoanService
         return null;
     }
 
-    /** RÈGLE 4 — Prolonger un emprunt une seule fois, d'une semaine. */
+    /** Règle 4 — Prolonger un emprunt une seule fois, d'une semaine. */
     public function extend(Loan $loan): Loan
     {
         if ($reason = $this->extensionBlockedReason($loan)) {
@@ -141,7 +141,7 @@ class LoanService
         return DB::transaction(function () use ($loan) {
             $loan->update(['returned_at' => now()]);
 
-            // RÈGLE 6 : le livre revient → mis de côté pour le premier de la file
+            // Règle 6 : le livre revient → mis de côté pour le premier de la file
             $heldFor = $this->reservations->assignAvailableCopies($loan->book)->first();
 
             return ['loan' => $loan, 'held_for' => $heldFor];

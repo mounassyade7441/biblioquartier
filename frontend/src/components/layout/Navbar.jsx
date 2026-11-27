@@ -86,7 +86,7 @@ export default function Navbar() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6" aria-label="Navigation principale">
         <Logo />
 
-        {/* ---------- Ordinateur ---------- */}
+        {/* Ordinateur */}
         <div className="hidden flex-1 items-center justify-between md:flex">
           <div className="ml-6 flex items-center gap-1">
             {links.map((link) => (
@@ -120,7 +120,7 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* ---------- Téléphone : bouton menu ---------- */}
+        {/* Téléphone : bouton menu */}
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
@@ -133,7 +133,7 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* ---------- Téléphone : panneau du menu ---------- */}
+      {/* Téléphone : panneau du menu */}
       {open && (
         <div id="mobile-menu" className="border-t border-stone-200 bg-paper px-4 pb-5 pt-2 md:hidden">
           {user && (

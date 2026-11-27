@@ -36,8 +36,7 @@ class AdminCatalogTest extends TestCase
         ], $overrides);
     }
 
-    // ---------- Sécurité ----------
-
+    // Sécurité
     public function test_un_visiteur_ne_peut_pas_ajouter_de_livre(): void
     {
         $this->postJson('/api/admin/books', $this->bookData())->assertUnauthorized();
@@ -51,8 +50,7 @@ class AdminCatalogTest extends TestCase
         $this->assertDatabaseCount('books', 0);
     }
 
-    // ---------- Livres ----------
-
+    // Livres
     public function test_le_bibliothecaire_ajoute_un_livre_avec_son_nombre_d_exemplaires(): void
     {
         $this->actingAsLibrarian();
@@ -127,8 +125,7 @@ class AdminCatalogTest extends TestCase
         $this->assertSame(Reservation::STATUS_ANNULEE, $reservation->fresh()->status);
     }
 
-    // ---------- Catégories ----------
-
+    // Catégories
     public function test_le_bibliothecaire_cree_une_categorie_et_le_slug_est_genere(): void
     {
         $this->actingAsLibrarian();

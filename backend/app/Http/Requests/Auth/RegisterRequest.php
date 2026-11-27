@@ -17,7 +17,7 @@ class RegisterRequest extends FormRequest
         return true; // tout visiteur peut s'inscrire
     }
 
-    /** Nettoie les données AVANT la validation. */
+    /** Nettoie les données avant la validation. */
     protected function prepareForValidation(): void
     {
         $this->merge([

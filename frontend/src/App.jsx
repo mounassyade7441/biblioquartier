@@ -23,18 +23,18 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        {/* ---------- Public (visiteur) ---------- */}
+        {/* Public (visiteur) */}
         <Route index element={<CatalogPage />} />
         <Route path="livres/:id" element={<BookDetailPage />} />
         <Route path="connexion" element={<LoginPage />} />
         <Route path="inscription" element={<RegisterPage />} />
 
-        {/* ---------- Adhérent ---------- */}
+        {/* Adhérent */}
         <Route element={<RequireAuth role={ROLES.ADHERENT} />}>
           <Route path="mon-espace" element={<MemberHomePage />} />
         </Route>
 
-        {/* ---------- Bibliothécaire ---------- */}
+        {/* Bibliothécaire */}
         <Route element={<RequireAuth role={ROLES.BIBLIOTHECAIRE} />}>
           <Route path="admin" element={<AdminLayout />}>
             <Route index element={<AdminHomePage />} />

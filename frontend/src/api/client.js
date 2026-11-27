@@ -3,7 +3,7 @@ import axios from 'axios'
 /**
  * Client HTTP unique pour toute l'application.
  * Tous les appels à l'API passent par lui : l'adresse de l'API, les en-têtes
- * et le jeton de connexion sont donc gérés à UN SEUL endroit.
+ * et le jeton de connexion sont donc gérés à un seul endroit.
  */
 
 const TOKEN_KEY = 'biblioquartier_token'
@@ -18,7 +18,7 @@ const api = axios.create({
   timeout: 15000,
 })
 
-// ---------- Stockage du jeton ----------
+// Stockage du jeton
 // try/catch : le stockage du navigateur peut être bloqué (navigation privée stricte…)
 
 export function getStoredToken() {
@@ -45,10 +45,9 @@ export function clearStoredToken() {
   }
 }
 
-// ---------- Intercepteurs ----------
-
+// Intercepteurs
 /**
- * Avant CHAQUE requête : on ajoute automatiquement
+ * Avant chaque requête : on ajoute automatiquement
  * l'en-tête  Authorization: Bearer <jeton>  si l'utilisateur est connecté.
  */
 api.interceptors.request.use((config) => {
@@ -60,7 +59,7 @@ api.interceptors.request.use((config) => {
 })
 
 /**
- * Après CHAQUE réponse : si l'API répond 401 alors qu'on avait envoyé un jeton,
+ * Après chaque réponse : si l'API répond 401 alors qu'on avait envoyé un jeton,
  * c'est que la session a expiré (7 jours) → on oublie le jeton et on prévient
  * l'application (AuthProvider écoute cet événement et déconnecte l'utilisateur).
  */

@@ -5,24 +5,21 @@ import api from './client'
  * Voir backend : app/Http/Controllers/Api/Admin/
  */
 
-// ---------- Tableau de bord ----------
-
+// Tableau de bord
 /** { stats, overdue_loans, due_soon, ready_reservations, top_books, monthly_loans } */
 export async function fetchDashboard() {
   const { data } = await api.get('/admin/dashboard')
   return data.data
 }
 
-// ---------- Adhérents ----------
-
+// Adhérents
 /** Recherche d'adhérents (nom ou e-mail) → { data, meta } */
 export async function searchMembers(search = '', perPage = 8) {
   const { data } = await api.get('/admin/members', { params: { search: search || undefined, per_page: perPage } })
   return data
 }
 
-// ---------- Prêts et retours ----------
-
+// Prêts et retours
 /** status : active | overdue | returned | all → { data, meta } */
 export async function fetchLoans({ status = 'active', search = '', page = 1 } = {}) {
   const { data } = await api.get('/admin/loans', { params: { status, search: search || undefined, page } })
@@ -41,8 +38,7 @@ export async function returnLoan(loanId) {
   return data
 }
 
-// ---------- Livres ----------
-
+// Livres
 export async function createBook(payload) {
   const { data } = await api.post('/admin/books', payload)
   return data
@@ -59,8 +55,7 @@ export async function deleteBook(id) {
   return data
 }
 
-// ---------- Catégories ----------
-
+// Catégories
 export async function createCategory(name) {
   const { data } = await api.post('/admin/categories', { name })
   return data

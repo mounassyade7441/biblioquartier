@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Validation\Rule;
 
-/** Les réservations de l'adhérent CONNECTÉ. */
+/** Les réservations de l'adhérent connecté. */
 class ReservationController extends Controller
 {
     public function __construct(private ReservationService $reservations)
@@ -44,7 +44,7 @@ class ReservationController extends Controller
         return ReservationResource::collection($list);
     }
 
-    /** POST /api/my/reservations { book_id } — RÈGLES 3 et 5 */
+    /** POST /api/my/reservations { book_id } — Règles 3 et 5 */
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([

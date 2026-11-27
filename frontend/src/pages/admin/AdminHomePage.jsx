@@ -42,7 +42,7 @@ export default function AdminHomePage() {
         </Link>
       </div>
 
-      {/* ---------- Chiffres clés ---------- */}
+      {/* Chiffres clés */}
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile label="Prêts en cours" value={stats.active_loans} hint={`${stats.copies_out} exemplaires sur ${stats.total_copies} sortis`} />
         <StatTile
@@ -63,7 +63,7 @@ export default function AdminHomePage() {
       {/* grid-cols-1 = minmax(0, 1fr) : la colonne peut rétrécir sous la largeur d'un texte tronqué
           (sinon un long titre sur une ligne élargit la page sur téléphone) */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* ---------- Colonne principale ---------- */}
+        {/* Colonne principale */}
         <div className="min-w-0 space-y-6 lg:col-span-2">
           <Panel
             title="Retards"
@@ -112,7 +112,7 @@ export default function AdminHomePage() {
           </Panel>
         </div>
 
-        {/* ---------- Colonne latérale ---------- */}
+        {/* Colonne latérale */}
         <div className="min-w-0 space-y-6">
           <Panel title="Livres à mettre de côté" subtitle="Réservations à retirer sous 3 jours" tone={data.ready_reservations.length > 0 ? 'green' : 'neutral'}>
             {data.ready_reservations.length === 0 ? (

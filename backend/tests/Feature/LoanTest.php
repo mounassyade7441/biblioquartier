@@ -33,8 +33,7 @@ class LoanTest extends TestCase
         return $this->postJson('/api/admin/loans', ['user_id' => $user->id, 'book_id' => $book->id]);
     }
 
-    // ---------- Sécurité ----------
-
+    // Sécurité
     public function test_un_adherent_ne_peut_pas_enregistrer_de_pret(): void
     {
         Sanctum::actingAs($this->member);
@@ -42,8 +41,7 @@ class LoanTest extends TestCase
         $this->checkout($this->member, Book::factory()->create())->assertForbidden();
     }
 
-    // ---------- Règle 1 : 3 semaines ----------
-
+    // Règle 1 : 3 semaines
     public function test_regle_1_un_emprunt_dure_3_semaines(): void
     {
         $this->travelTo(now()->setDate(2026, 11, 7)->setTime(10, 0));
@@ -56,8 +54,7 @@ class LoanTest extends TestCase
             ->assertJsonPath('data.days_left', 21);
     }
 
-    // ---------- Règle 2 : 3 livres maximum ----------
-
+    // Règle 2 : 3 livres maximum
     public function test_regle_2_pas_plus_de_3_livres_en_meme_temps(): void
     {
         Loan::factory()->count(3)->create(['user_id' => $this->member->id]);
@@ -75,8 +72,7 @@ class LoanTest extends TestCase
         $this->checkout($this->member, Book::factory()->create())->assertCreated();
     }
 
-    // ---------- Règle 3 : bloqué en cas de retard ----------
-
+    // Règle 3 : bloqué en cas de retard
     public function test_regle_3_un_adherent_en_retard_ne_peut_plus_emprunter(): void
     {
         Loan::factory()->overdue()->create(['user_id' => $this->member->id]);
@@ -94,8 +90,7 @@ class LoanTest extends TestCase
         $this->checkout($this->member, Book::factory()->create())->assertCreated();
     }
 
-    // ---------- Disponibilité ----------
-
+    // Disponibilité
     public function test_impossible_d_emprunter_un_livre_sans_exemplaire_libre(): void
     {
         $book = Book::factory()->create(['title' => 'Dune', 'total_copies' => 1]);
@@ -135,8 +130,7 @@ class LoanTest extends TestCase
             ->assertJsonValidationErrors('user_id');
     }
 
-    // ---------- Retour + règle 6 ----------
-
+    // Retour + règle 6
     public function test_enregistrer_un_retour_rend_le_livre_disponible(): void
     {
         $book = Book::factory()->create(['total_copies' => 1]);
@@ -208,8 +202,7 @@ class LoanTest extends TestCase
         $this->assertSame(Reservation::STATUS_DISPONIBLE, $waiting->fresh()->status);
     }
 
-    // ---------- Listes ----------
-
+    // Listes
     public function test_liste_des_prets_en_retard(): void
     {
         Loan::factory()->count(2)->create();

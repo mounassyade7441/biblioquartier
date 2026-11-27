@@ -10,7 +10,7 @@ import SearchPicker from './SearchPicker'
 /**
  * "Enregistrer un prêt" : un adhérent repart avec un livre.
  * Les informations affichées (retard, 3/3, disponibilité) aident le bibliothécaire,
- * mais c'est le SERVEUR qui applique les règles 1, 2, 3 et 6 et renvoie un message clair si besoin.
+ * mais c'est le serveur qui applique les règles 1, 2, 3 et 6 et renvoie un message clair si besoin.
  */
 export default function NewLoanForm({ onCreated, onClose }) {
   const [member, setMember] = useState(null)

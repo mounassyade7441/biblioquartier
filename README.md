@@ -1,4 +1,4 @@
-# 📚 BiblioQuartier
+# BiblioQuartier
 
 Application web de gestion d'une bibliothèque associative de quartier (environ 2 000 livres, 300 adhérents).
 Elle remplace le cahier papier des prêts : les **adhérents** consultent le catalogue et réservent en ligne,

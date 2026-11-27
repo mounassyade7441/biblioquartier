@@ -26,7 +26,7 @@ class ActivitySeeder extends Seeder
         $emma = $this->user('emma@exemple.fr');
         $hugo = $this->user('hugo@exemple.fr');
 
-        // ALICE : 2 emprunts en cours + historique.
+        // Alice : 2 emprunts en cours + historique.
         // "Dune" (1 seul exemplaire) est attendu par Emma puis Hugo → Alice ne pourra pas le prolonger (règle 4).
         $this->loan($alice, 'Dune', daysAgo: 10);
         $this->loan($alice, 'Le Petit Prince', daysAgo: 5);
@@ -38,16 +38,16 @@ class ActivitySeeder extends Seeder
         $this->reservation($emma, 'Dune', Reservation::STATUS_EN_ATTENTE, daysAgo: 4);
         $this->reservation($hugo, 'Dune', Reservation::STATUS_EN_ATTENTE, daysAgo: 2);
 
-        // BRUNO : "Persepolis" emprunté il y a 30 jours → en retard de 9 jours (règle 3 : bloqué).
+        // Bruno : "Persepolis" emprunté il y a 30 jours → en retard de 9 jours (règle 3 : bloqué).
         $this->loan($bruno, 'Persepolis', daysAgo: 30);
         $this->reservation($alice, 'Persepolis', Reservation::STATUS_EN_ATTENTE, daysAgo: 3);
 
-        // CHLOÉ : 3 emprunts en cours → plafond atteint (règle 2). "1984" a déjà été prolongé (règle 4).
+        // Chloé : 3 emprunts en cours → plafond atteint (règle 2). "1984" a déjà été prolongé (règle 4).
         $this->loan($chloe, 'Le Hobbit', daysAgo: 8);
         $this->loan($chloe, '1984', daysAgo: 20, extended: true);
         $this->loan($chloe, 'Astérix le Gaulois', daysAgo: 2);
 
-        // DAVID : il avait réservé "L'Arabe du futur" pendant que Hugo l'avait.
+        // David : il avait réservé "L'Arabe du futur" pendant que Hugo l'avait.
         // Hugo l'a rendu hier → le livre est mis de côté pour David pendant 3 jours (règle 6).
         $this->loan($hugo, "L'Arabe du futur", daysAgo: 25, returnedAfter: 24);
         $this->reservation($david, "L'Arabe du futur", Reservation::STATUS_DISPONIBLE, daysAgo: 10, availableDaysAgo: 1);
@@ -95,8 +95,7 @@ class ActivitySeeder extends Seeder
         }
     }
 
-    // ---------- Petites fonctions utilitaires ----------
-
+    // Petites fonctions utilitaires
     private function user(string $email): User
     {
         return User::where('email', $email)->firstOrFail();

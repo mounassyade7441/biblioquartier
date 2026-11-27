@@ -88,7 +88,7 @@ export default function LoansPage() {
         </Alert>
       )}
 
-      {/* ---------- Filtres ---------- */}
+      {/* Filtres */}
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrer les prêts">
           {FILTERS.map((f) => (
@@ -122,7 +122,7 @@ export default function LoansPage() {
         </div>
       </div>
 
-      {/* ---------- Liste ---------- */}
+      {/* Liste */}
       {loans.loading && !loans.data && <Spinner label="Chargement des prêts…" />}
       {loans.error && <Alert type="error" action={<Button variant="danger" size="sm" onClick={loans.reload}>Réessayer</Button>}>{loans.error}</Alert>}
 

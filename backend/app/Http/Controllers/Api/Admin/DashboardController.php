@@ -16,7 +16,7 @@ use Illuminate\Http\JsonResponse;
  * GET /api/admin/dashboard
  *
  * Besoin du client : "Voir en un coup d'œil les prêts en cours, les retards
- * et les livres les plus empruntés". Tout est renvoyé en UN SEUL appel.
+ * et les livres les plus empruntés". Tout est renvoyé en un seul appel.
  */
 class DashboardController extends Controller
 {

@@ -29,8 +29,7 @@ class AuthTest extends TestCase
         ], $overrides);
     }
 
-    // ---------- Inscription ----------
-
+    // Inscription
     public function test_un_visiteur_peut_creer_un_compte_adherent(): void
     {
         $this->postJson('/api/auth/register', $this->registrationData())
@@ -77,8 +76,7 @@ class AuthTest extends TestCase
             ->assertJsonValidationErrors(['password']);
     }
 
-    // ---------- Connexion ----------
-
+    // Connexion
     public function test_connexion_avec_les_bons_identifiants(): void
     {
         User::factory()->create(['email' => 'alice@exemple.fr']); // mot de passe de la factory : "password"
@@ -107,8 +105,7 @@ class AuthTest extends TestCase
             ->assertStatus(429);
     }
 
-    // ---------- Jeton, /me, déconnexion ----------
-
+    // Jeton, /me, déconnexion
     public function test_me_exige_d_etre_connecte(): void
     {
         $this->getJson('/api/auth/me')
@@ -137,8 +134,7 @@ class AuthTest extends TestCase
         $this->assertDatabaseCount('personal_access_tokens', 0);
     }
 
-    // ---------- Rôles ----------
-
+    // Rôles
     public function test_le_middleware_role_filtre_selon_le_role(): void
     {
         // Route créée uniquement pour ce test

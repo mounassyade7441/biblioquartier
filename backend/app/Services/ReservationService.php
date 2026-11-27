@@ -10,12 +10,12 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Règles de fonctionnement liées aux RÉSERVATIONS (règles 3, 5 et 6).
+ * Règles de fonctionnement liées aux réservations (règles 3, 5 et 6).
  */
 class ReservationService
 {
     /**
-     * Pourquoi cet adhérent ne peut-il PAS réserver ce livre ?
+     * Pourquoi cet adhérent ne peut-il pas réserver ce livre ?
      * Renvoie null s'il le peut. Sert à reserve() ET à l'affichage du bouton "Réserver".
      */
     public function reserveBlockedReason(User $user, Book $book): ?string
@@ -23,7 +23,7 @@ class ReservationService
         if (! $user->isAdherent()) {
             return 'Seuls les adhérents peuvent réserver des livres.';
         }
-        // RÈGLE 3 : un adhérent en retard ne peut plus réserver
+        // Règle 3 : un adhérent en retard ne peut plus réserver
         if ($user->hasOverdueLoans()) {
             return "Vous avez un livre en retard : vous ne pouvez plus réserver tant que vous ne l'avez pas rendu.";
         }
@@ -33,7 +33,7 @@ class ReservationService
         if ($user->reservations()->open()->where('book_id', $book->id)->exists()) {
             return 'Vous avez déjà réservé ce livre.';
         }
-        // RÈGLE 5 : on ne réserve que si TOUS les exemplaires sont déjà empruntés (ou mis de côté)
+        // Règle 5 : on ne réserve que si tous les exemplaires sont déjà empruntés (ou mis de côté)
         if ($book->availableCopies() > 0) {
             return "Ce livre est disponible : inutile de le réserver, venez l'emprunter directement à la bibliothèque.";
         }
@@ -41,7 +41,7 @@ class ReservationService
         return null;
     }
 
-    /** RÈGLE 5 — Réserver : l'adhérent prend place à la fin de la file d'attente. */
+    /** Règle 5 — Réserver : l'adhérent prend place à la fin de la file d'attente. */
     public function reserve(User $user, Book $book): Reservation
     {
         return DB::transaction(function () use ($user, $book) {
@@ -97,8 +97,8 @@ class ReservationService
     }
 
     /**
-     * RÈGLE 6 — Quand un exemplaire se libère (retour, ajout d'exemplaires, réservation expirée),
-     * il est mis de côté pour le PREMIER adhérent de la file, qui a 3 jours pour venir le chercher.
+     * Règle 6 — Quand un exemplaire se libère (retour, ajout d'exemplaires, réservation expirée),
+     * il est mis de côté pour le premier adhérent de la file, qui a 3 jours pour venir le chercher.
      *
      * @return Collection<int, Reservation> les réservations qui viennent de passer "disponible"
      */
@@ -128,7 +128,7 @@ class ReservationService
     }
 
     /**
-     * RÈGLE 6 (suite) — "Passé ce délai, la réservation est annulée."
+     * Règle 6 (suite) — "Passé ce délai, la réservation est annulée."
      * Les réservations mises de côté depuis plus de 3 jours passent "expiree",
      * et l'exemplaire est aussitôt proposé au suivant de la file.
      *
