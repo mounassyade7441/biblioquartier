@@ -9,7 +9,7 @@ composer install
 cp .env.example .env          # Windows (cmd) : copy .env.example .env
 php artisan key:generate
 php artisan migrate --seed    # la base MySQL "biblioquartier" doit exister
-php artisan serve             # → http://127.0.0.1:8000
+php artisan serve             # → http://127.0.0.1:8001
 ```
 
 ## Où trouver quoi

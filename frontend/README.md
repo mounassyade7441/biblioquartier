@@ -7,7 +7,7 @@ Interface web de BiblioQuartier (React + Vite + Tailwind CSS). **Le guide comple
 ```bash
 npm install
 cp .env.example .env    # Windows (cmd) : copy .env.example .env
-npm run dev             # → http://localhost:5173 (l'API doit tourner sur http://127.0.0.1:8000)
+npm run dev             # → http://localhost:5173 (l'API doit tourner sur http://127.0.0.1:8001)
 ```
 
 Autres commandes : `npm run build` (version de production dans `dist/`), `npm run lint` (vérification du code).
