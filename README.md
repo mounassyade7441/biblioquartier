@@ -323,4 +323,7 @@ Codes de réponse : `401` non connecté · `403` mauvais rôle · `404` introuva
 | « Trop de tentatives… » à la connexion | Protection anti-force brute : patienter une minute |
 | `composer install` extrêmement lent | Le réseau bloque les téléchargements depuis GitHub : essayer une autre connexion (partage de connexion du téléphone par exemple) |
 | `'vite' n'est pas reconnu` | Lancer `npm install` puis `npm run dev` **dans `frontend/`** (pas dans `backend/`) |
-| Appuyer sur `Ctrl + C` dans un terminal arrête le serveur | Pour copier du texte d'un terminal Windows : sélectionner puis `Entrée` |
+
+## Auteure
+
+Maimouna Yade — [github.com/mounassyade7441](https://github.com/mounassyade7441)
